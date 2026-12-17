@@ -171,7 +171,7 @@ namespace pd
         void AddStreamItems(HMENU menu, const Settings &settings)
         {
             AddSubmenu(menu, MakeRateMenu(ID_USB_RATE, settings.usbBitrateMbps, {20, 30, 40, 60, 80}), L"Max bitrate (USB)");
-            AddSubmenu(menu, MakeRateMenu(ID_WIFI_RATE, settings.wifiBitrateMbps, {8, 15, 25, 35, 50}), L"Max bitrate (Wi-Fi)");
+            AddSubmenu(menu, MakeRateMenu(ID_WIFI_RATE, settings.wifiBitrateMbps, {15, 25, 50, 75, 100}), L"Max bitrate (Wi-Fi)");
             AddSubmenu(menu, MakeCodecMenu(settings), L"Codec");
             AddGpuMenu(menu, settings);
             AddCheck(menu, ID_ADAPTIVE, settings.adaptive, L"Adaptive bitrate");

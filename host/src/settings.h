@@ -11,7 +11,7 @@ namespace pd
     struct Settings
     {
         int usbBitrateMbps = 40;        // cap when the client connects over USB (adb reverse / loopback)
-        int wifiBitrateMbps = 25;       // cap for Wi-Fi clients
+        int wifiBitrateMbps = 100;      // cap for Wi-Fi clients
         int minBitrateMbps = 4;         // adaptive floor
         bool adaptive = true;           // lower bitrate when frames queue up
         int maxFramesInFlight = 3;      // frames sent but not yet acked by the tablet; bounds network queueing

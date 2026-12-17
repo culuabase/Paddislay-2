@@ -122,7 +122,10 @@ class DisplayActivity : Activity(), Connection.Listener, SurfaceHolder.Callback 
         refreshHz = mode?.refreshRate?.roundToInt() ?: 60
         window.attributes = window.attributes.apply {
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-            if (mode != null) preferredDisplayModeId = mode.modeId
+            if (mode != null) {
+                preferredDisplayModeId = mode.modeId
+                preferredRefreshRate = mode.refreshRate
+            }
         }
         showStats = prefs.getBoolean("stats", false)
         keepInBackground = prefs.getBoolean("background", true)
@@ -374,7 +377,11 @@ class DisplayActivity : Activity(), Connection.Listener, SurfaceHolder.Callback 
     private fun setFrameRate(holder: SurfaceHolder) {
         if (Build.VERSION.SDK_INT < 30) return
         try {
-            holder.surface.setFrameRate(refreshHz.toFloat(), Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE)
+            if (Build.VERSION.SDK_INT >= 31) {
+                holder.surface.setFrameRate(refreshHz.toFloat(), Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE, Surface.CHANGE_FRAME_RATE_ALWAYS)
+            } else {
+                holder.surface.setFrameRate(refreshHz.toFloat(), Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE)
+            }
         } catch (e: Exception) {
             Log.w("PadDisplay", "setFrameRate: $e")
         }

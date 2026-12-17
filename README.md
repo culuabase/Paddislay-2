@@ -126,7 +126,7 @@ Code layout:
 | key | default | notes |
 |---|---|---|
 | `codec` | `auto` | `auto` means H.264 over USB (fastest encode) and HEVC over Wi-Fi (better quality per bit) |
-| `usbBitrateMbps` / `wifiBitrateMbps` | 40 / 25 | caps; also in the tray menu |
+| `usbBitrateMbps` / `wifiBitrateMbps` | 40 / 100 | caps; also in the tray menu |
 | `adaptive` | 1 | adaptive bitrate. Wi-Fi starts at 60% of the cap and follows the link |
 | `maxFramesInFlight` | 3 | frames not yet acknowledged by the tablet. This bounds lag on slow links (see `docs/PROTOCOL.md`) |
 | `maxFps` | 240 | ceiling. The tablet picks its refresh rate (app → *Display → Refresh rate*) |
